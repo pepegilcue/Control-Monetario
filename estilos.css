@@ -1,0 +1,67 @@
+/* Colores: azul marino y blanco. Verde = dinero/añadir. Rojo = te has pasado. */
+:root{--marino:#0b2a4a;--azul:#1e4f8a;--claro:#eef3fa;--linea:#d6e0ee;--texto:#10243d;--gris:#5b6b80;--verde:#16a34a;--rojo:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--texto);font:16px/1.4 system-ui,Arial,sans-serif;padding-bottom:150px}
+button,input{font:inherit}
+button{cursor:pointer}
+
+/* Cabecera azul con mes y total */
+header{background:var(--marino);color:#fff;padding:14px 16px 20px}
+.mes{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto}
+.mes button{background:rgba(255,255,255,.12);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px}
+.mes span{font-weight:600}
+.resumen{max-width:560px;margin:10px auto 0;text-align:center}
+.resumen small{opacity:.75}
+.resumen .total{font-size:2.8rem;font-weight:700;line-height:1.2}
+
+main{max-width:560px;margin:0 auto;padding:16px}
+.pestana{display:none}
+.pestana.activa{display:block}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--marino)}
+h2:first-child{margin-top:0}
+p.ayuda{margin:0 0 10px;color:var(--gris);font-size:.92rem}
+
+/* Categorías con barras */
+.cat{padding:10px 0;border-bottom:1px solid var(--linea)}
+.cat .fila{display:flex;justify-content:space-between}
+.cat small{color:var(--gris)}
+.barra{height:10px;background:var(--claro);border-radius:5px;margin-top:6px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--azul)}
+.cat.pasado .barra i{background:var(--rojo)}
+.cat.pasado b{color:var(--rojo)}
+
+/* Lista de gastos */
+.gasto{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:12px 0;color:inherit}
+.gasto span{display:block}
+.gasto small{color:var(--gris)}
+.gasto .imp{font-weight:700;white-space:nowrap}
+.vacio{color:var(--gris);text-align:center;padding:30px 10px}
+
+/* Botones y campos */
+.boton{display:block;width:100%;padding:14px;border-radius:12px;border:2px solid var(--marino);background:#fff;color:var(--marino);font-weight:600;margin-top:10px}
+.boton.azul{background:var(--marino);color:#fff}
+.boton.rojo{border-color:var(--rojo);color:var(--rojo)}
+input[type=text],input[type=date],input[inputmode]{width:100%;padding:12px;border:1px solid var(--linea);border-radius:10px;background:#fff}
+label{display:block;margin:14px 0 4px;color:var(--gris);font-size:.9rem}
+.limite{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.limite input{width:120px;text-align:right}
+
+/* Botón añadir y menú inferior */
+#anadir{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--verde);color:#fff;border:0;border-radius:30px;padding:16px 28px;font-weight:700;font-size:1.05rem;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--linea)}
+nav button{flex:1;padding:16px 4px;background:none;border:0;color:var(--gris);font-weight:600;border-top:4px solid transparent}
+nav button.activa{color:var(--marino);border-top-color:var(--marino)}
+
+/* Ventanas emergentes */
+dialog{border:0;border-radius:18px;padding:18px;width:calc(100% - 24px);max-width:520px;color:var(--texto)}
+dialog::backdrop{background:rgba(11,42,74,.6)}
+dialog h3{margin:0 0 4px;color:var(--marino)}
+#importe{font-size:1.8rem;font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cats button{padding:12px 4px;border:1px solid var(--linea);background:#fff;border-radius:10px}
+.cats button.elegida{background:var(--marino);border-color:var(--marino);color:#fff}
+.fijo{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--texto);font-size:1rem}
+.fijo input{width:22px;height:22px}
+.dos{display:flex;gap:10px}
+.dos .boton{margin-top:16px}
+.lista-copiar{max-height:40vh;overflow:auto;margin-top:6px}

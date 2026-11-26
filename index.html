@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2a4a">
+<title>Mis gastos</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+  <div class="mes">
+    <button id="mesAnt" aria-label="Mes anterior">‹</button>
+    <span id="mesNombre"></span>
+    <button id="mesSig" aria-label="Mes siguiente">›</button>
+  </div>
+  <div class="resumen">
+    <small>Gastado este mes</small>
+    <div class="total" id="total"></div>
+    <small id="comparar"></small>
+  </div>
+</header>
+
+<main>
+  <!-- PESTAÑA 1: RESUMEN -->
+  <section class="pestana activa" id="p-resumen">
+    <h2>En qué se va el dinero</h2>
+    <div id="categorias"></div>
+  </section>
+
+  <!-- PESTAÑA 2: TODOS LOS GASTOS -->
+  <section class="pestana" id="p-gastos">
+    <h2>Gastos del mes</h2>
+    <p class="ayuda">Toca un gasto para cambiarlo o borrarlo.</p>
+    <div id="lista"></div>
+  </section>
+
+  <!-- PESTAÑA 3: MÁS -->
+  <section class="pestana" id="p-mas">
+    <h2>Empezar un mes nuevo</h2>
+    <p class="ayuda">Copia a este mes los gastos del mes anterior (alquiler, suscripciones...). Tú eliges cuáles.</p>
+    <button class="boton azul" id="reutilizar"></button>
+
+    <h2>Límite mensual por categoría</h2>
+    <p class="ayuda">Si te pasas, la barra se pone en rojo. Déjalo vacío si no quieres límite.</p>
+    <div id="limites"></div>
+
+    <h2>Copia de seguridad</h2>
+    <p class="ayuda">Tus datos solo están en este móvil. Descarga una copia de vez en cuando.</p>
+    <button class="boton" id="exportar">Descargar copia</button>
+    <button class="boton" id="importar">Cargar copia</button>
+    <input type="file" id="archivo" accept=".json" hidden>
+  </section>
+</main>
+
+<button id="anadir">+ Añadir gasto</button>
+
+<nav>
+  <button class="activa" data-ir="resumen">Resumen</button>
+  <button data-ir="gastos">Gastos</button>
+  <button data-ir="mas">Más</button>
+</nav>
+
+<!-- Ventana: añadir o editar un gasto -->
+<dialog id="dGasto">
+  <h3 id="dTitulo">Nuevo gasto</h3>
+  <label for="importe">Importe (€)</label>
+  <input id="importe" inputmode="decimal" placeholder="0,00" autocomplete="off">
+  <label>Categoría</label>
+  <div class="cats" id="botonesCat"></div>
+  <label for="nota">Nota (opcional)</label>
+  <input type="text" id="nota" placeholder="Ej: repostaje, Mercadona..." autocomplete="off">
+  <label for="fecha">Fecha</label>
+  <input type="date" id="fecha">
+  <label class="fijo"><input type="checkbox" id="fijo"> Se repite cada mes (alquiler, suscripciones...)</label>
+  <div class="dos">
+    <button class="boton" id="cancelar">Cancelar</button>
+    <button class="boton azul" id="guardar">Guardar</button>
+  </div>
+  <button class="boton rojo" id="borrar">Borrar este gasto</button>
+</dialog>
+
+<!-- Ventana: reutilizar mes anterior -->
+<dialog id="dCopiar">
+  <h3 id="cTitulo"></h3>
+  <p class="ayuda">Marca lo que quieres copiar a este mes.</p>
+  <div class="lista-copiar" id="listaCopiar"></div>
+  <div class="dos">
+    <button class="boton" id="cancelarCopia">Cancelar</button>
+    <button class="boton azul" id="confirmarCopia">Copiar</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
